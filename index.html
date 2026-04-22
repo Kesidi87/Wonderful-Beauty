@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wonderful Beauty — Дорожная карта</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1C1714;
+  --ink-mid: #6B5E57;
+  --ink-light: #B8A99F;
+  --paper: #FAF7F3;
+  --paper-2: #F3EDE5;
+  --paper-3: #EBE3D8;
+  --gold: #C4944A;
+  --gold-light: #F0DFB8;
+  --gold-pale: #FAF2E0;
+  --rose: #C4726A;
+  --rose-light: #F0D0CC;
+  --rose-pale: #FAF0EE;
+  --teal: #4A8478;
+  --teal-light: #C8E0DB;
+  --teal-pale: #EFF8F6;
+  --plum: #7A5A8A;
+  --plum-light: #DDD0EA;
+  --plum-pale: #F5F0FA;
+  --red: #A03A2A;
+  --red-pale: #FAEAE6;
+  --green: #3A6830;
+  --green-pale: #EAF3E6;
+  --border: rgba(28,23,20,0.09);
+  --border-mid: rgba(28,23,20,0.15);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+/* NAV */
+.topnav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; gap: 0;
+}
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 400; color: var(--ink); padding: 0.75rem 1.5rem 0.75rem 0; border-right: 1px solid var(--border); margin-right: 1rem; letter-spacing: 0.04em; white-space: nowrap; }
+.nav-links { display: flex; gap: 0; overflow-x: auto; }
+.nav-link { font-size: 11.5px; font-weight: 500; color: var(--ink-mid); padding: 0.85rem 1rem; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.18s; letter-spacing: 0.04em; text-transform: uppercase; }
+.nav-link:hover { color: var(--ink); }
+.nav-link.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* PAGE */
+.page { max-width: 900px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+
+/* HERO */
+.hero { margin-bottom: 3rem; }
+.hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; line-height: 1.15; color: var(--ink); margin-bottom: 0.75rem; }
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-sub { font-size: 14px; color: var(--ink-mid); max-width: 540px; line-height: 1.7; }
+.hero-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 2rem; }
+.hm { background: var(--paper-2); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; }
+.hm-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 4px; }
+.hm-now { font-size: 22px; font-weight: 500; color: var(--ink); }
+.hm-arrow { font-size: 11px; color: var(--ink-light); margin: 2px 0; }
+.hm-target { font-size: 16px; font-weight: 600; color: var(--teal); }
+.hm-gain { font-size: 11px; color: var(--teal); background: var(--teal-pale); border-radius: 20px; padding: 1px 8px; display: inline-block; margin-top: 3px; }
+
+/* SECTION HEADER */
+.section-anchor { padding-top: 80px; margin-top: -60px; }
+.sec-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.4rem; }
+.sec-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; margin-bottom: 0.4rem; }
+.sec-sub { font-size: 13px; color: var(--ink-mid); margin-bottom: 1.75rem; max-width: 600px; }
+hr.sec-rule { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+/* DOSSIER */
+.dossier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dos-card { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff; }
+.dos-header { padding: 0.75rem 1.25rem; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
+.dos-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.dos-hname { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.dos-body { padding: 1rem 1.25rem; }
+.dos-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; gap: 8px; }
+.dos-row:last-child { border-bottom: none; }
+.dos-key { color: var(--ink-mid); flex-shrink: 0; }
+.dos-val { text-align: right; font-weight: 500; color: var(--ink); }
+.dos-val.bad { color: var(--red); }
+.dos-val.warn { color: var(--gold); }
+.dos-val.ok { color: var(--teal); }
+.dos-tag { font-size: 10px; padding: 2px 8px; border-radius: 20px; margin-left: 4px; font-weight: 500; }
+.tag-red { background: var(--red-pale); color: var(--red); }
+.tag-amber { background: var(--gold-pale); color: var(--gold); }
+.tag-green { background: var(--green-pale); color: var(--green); }
+
+/* ROADMAP TIMELINE */
+.roadmap { position: relative; }
+.month-block { margin-bottom: 2.5rem; }
+.month-header { display: flex; align-items: center; gap: 14px; margin-bottom: 1.25rem; }
+.month-pill { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 16px; border-radius: 20px; flex-shrink: 0; }
+.m1 .month-pill { background: var(--teal-light); color: var(--teal); }
+.m2 .month-pill { background: var(--gold-light); color: var(--gold); }
+.m3 .month-pill { background: var(--plum-light); color: var(--plum); }
+.month-focus { font-size: 18px; font-family: 'Cormorant Garamond', serif; font-weight: 400; }
+.month-target { font-size: 12px; color: var(--ink-mid); margin-left: auto; font-weight: 500; }
+
+.sprint-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sprint { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; }
+.sprint-head { padding: 0.6rem 1rem; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.m1 .sprint-head { background: var(--teal-pale); color: var(--teal); }
+.m2 .sprint-head { background: var(--gold-pale); color: var(--gold); }
+.m3 .sprint-head { background: var(--plum-pale); color: var(--plum); }
+.sprint-body { padding: 0.85rem 1rem; }
+.task { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; font-size: 12.5px; line-height: 1.5; }
+.task:last-child { margin-bottom: 0; }
+.task-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.m1 .task-dot { background: var(--teal); }
+.m2 .task-dot { background: var(--gold); }
+.m3 .task-dot { background: var(--plum); }
+.task strong { display: block; color: var(--ink); font-weight: 500; }
+.task span { color: var(--ink-mid); font-size: 12px; }
+
+.impact-bar { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.impact-item { border-radius: 10px; padding: 0.65rem 0.85rem; }
+.m1 .impact-item { background: var(--teal-pale); }
+.m2 .impact-item { background: var(--gold-pale); }
+.m3 .impact-item { background: var(--plum-pale); }
+.impact-label { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 2px; }
+.m1 .impact-label { color: var(--teal); }
+.m2 .impact-label { color: var(--gold); }
+.m3 .impact-label { color: var(--plum); }
+.impact-val { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+/* PROBLEMS */
+.problems { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+.prob { border-left: 3px solid; border-radius: 0 10px 10px 0; padding: 0.75rem 1rem; background: #fff; border-right: 1px solid var(--border); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.prob.crit { border-left-color: var(--rose); }
+.prob.warn { border-left-color: var(--gold); }
+.prob-title { font-size: 12.5px; font-weight: 600; margin-bottom: 3px; }
+.prob.crit .prob-title { color: var(--rose); }
+.prob.warn .prob-title { color: var(--gold); }
+.prob-body { font-size: 12px; color: var(--ink-mid); line-height: 1.55; }
+.prob-loss { font-size: 11px; font-weight: 600; margin-top: 5px; padding: 2px 8px; border-radius: 20px; display: inline-block; }
+.prob.crit .prob-loss { background: var(--rose-pale); color: var(--rose); }
+.prob.warn .prob-loss { background: var(--gold-pale); color: var(--gold); }
+
+/* CANDIDATE PROFILE */
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.prof-card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; background: #fff; }
+.prof-title { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.75rem; }
+.prof-list { list-style: none; }
+.prof-item { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 6px; font-size: 12.5px; line-height: 1.5; }
+.prof-check { width: 16px; height: 16px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 9px; flex-shrink: 0; margin-top: 1px; font-weight: 700; }
+.check-must { background: var(--teal-light); color: var(--teal); }
+.check-plus { background: var(--gold-light); color: var(--gold); }
+.check-no { background: var(--rose-light); color: var(--rose); }
+
+/* ACQUISITION */
+.acq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.acq-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; }
+.acq-head { padding: 0.65rem 1rem; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+.acq-head.now { background: var(--teal-pale); color: var(--teal); }
+.acq-head.fast { background: var(--gold-pale); color: var(--gold); }
+.acq-head.scale { background: var(--plum-pale); color: var(--plum); }
+.acq-body { padding: 0.85rem 1rem; font-size: 12.5px; line-height: 1.6; }
+.acq-body li { margin-left: 14px; margin-bottom: 5px; color: var(--ink-mid); }
+.acq-body li strong { color: var(--ink); display: block; }
+.acq-cost { padding: 0.5rem 1rem; font-size: 11px; font-weight: 600; border-top: 1px solid var(--border); }
+.acq-cost.now { color: var(--teal); background: var(--teal-pale); }
+.acq-cost.fast { color: var(--gold); background: var(--gold-pale); }
+.acq-cost.scale { color: var(--plum); background: var(--plum-pale); }
+
+/* SCENARIO */
+.scenario { background: var(--ink); border-radius: 16px; padding: 1.5rem 2rem; color: white; margin: 1.5rem 0; }
+.sc-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; margin-bottom: 1.25rem; color: rgba(255,255,255,0.9); }
+.sc-rows { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; }
+.sc-row { background: rgba(255,255,255,0.06); padding: 0.75rem 1rem; border-radius: 8px; }
+.sc-row-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+.sc-row-val { font-size: 18px; font-weight: 600; color: white; }
+.sc-row-delta { font-size: 11px; color: var(--teal-light); margin-top: 2px; }
+.sc-note { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 1rem; line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.75rem; }
+
+/* UTIL */
+.note { font-size: 12px; color: var(--ink-mid); background: var(--paper-2); border-radius: 10px; padding: 0.65rem 1rem; margin: 0.75rem 0; line-height: 1.6; display: flex; gap: 8px; }
+.note-icon { flex-shrink: 0; }
+.badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-logo">Wonderful Beauty</div>
+  <div class="nav-links">
+    <a class="nav-link active" href="#dossier">Досье</a>
+    <a class="nav-link" href="#problems">Проблемы</a>
+    <a class="nav-link" href="#roadmap">Дорожная карта</a>
+    <a class="nav-link" href="#candidate">Профиль мастера</a>
+    <a class="nav-link" href="#acquisition">Привлечение клиентов</a>
+    <a class="nav-link" href="#scenario">Целевая модель</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Стратегический анализ · апрель 2025</div>
+    <h1 class="hero-title">Wonderful Beauty<br><em>от 34 до 50 тысяч</em></h1>
+    <p class="hero-sub">Дорожная карта роста на 3 месяца, досье бизнес-модели, профиль мастера и инструменты привлечения клиентов</p>
+    <div class="hero-metrics">
+      <div class="hm">
+        <div class="hm-label">Выручка</div>
+        <div class="hm-now">34 000 зл</div>
+        <div class="hm-arrow">↓ цель</div>
+        <div class="hm-target">50 000 зл</div>
+        <div class="hm-gain">+47%</div>
+      </div>
+      <div class="hm">
+        <div class="hm-label">Прибыль</div>
+        <div class="hm-now">8 500 зл</div>
+        <div class="hm-arrow">↓ цель</div>
+        <div class="hm-target">15 000 зл</div>
+        <div class="hm-gain">+76%</div>
+      </div>
+      <div class="hm">
+        <div class="hm-label">Маржа</div>
+        <div class="hm-now">25%</div>
+        <div class="hm-arrow">↓ цель</div>
+        <div class="hm-target">30%</div>
+        <div class="hm-gain">+5 п.п.</div>
+      </div>
+      <div class="hm">
+        <div class="hm-label">Ср. чек</div>
+        <div class="hm-now">135 зл</div>
+        <div class="hm-arrow">↓ цель</div>
+        <div class="hm-target">160–165 зл</div>
+        <div class="hm-gain">+19%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOSSIER -->
+  <div id="dossier" class="section-anchor">
+    <div class="sec-eyebrow">Раздел 1</div>
+    <div class="sec-title">Досье текущей точки</div>
+    <div class="sec-sub">Полная картина бизнес-модели по всем элементам — как есть сейчас</div>
+
+    <div class="dossier-grid">
+
+      <div class="dos-card">
+        <div class="dos-header">
+          <div class="dos-icon" style="background:var(--teal-pale);">💰</div>
+          <div class="dos-hname" style="color:var(--teal);">Финансы</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-row"><span class="dos-key">Выручка (ср. месяц)</span><span class="dos-val">34 000 зл</span></div>
+          <div class="dos-row"><span class="dos-key">Выручка (низкий сезон)</span><span class="dos-val bad">28–30 000 зл</span></div>
+          <div class="dos-row"><span class="dos-key">ФОТ мастеров (40%)</span><span class="dos-val">13 600 зл</span></div>
+          <div class="dos-row"><span class="dos-key">Пост. расходы</span><span class="dos-val">11 500 зл</span></div>
+          <div class="dos-row"><span class="dos-key">— аренда (30%)</span><span class="dos-val">3 450 зл</span></div>
+          <div class="dos-row"><span class="dos-key">— админ + налоги (25%)</span><span class="dos-val">2 875 зл</span></div>
+          <div class="dos-row"><span class="dos-key">— лизинг + прочее (45%)</span><span class="dos-val">5 175 зл</span></div>
+          <div class="dos-row"><span class="dos-key">Прибыль</span><span class="dos-val warn">8 500 зл</span></div>
+          <div class="dos-row"><span class="dos-key">Маржа</span><span class="dos-val warn">25%</span></div>
+          <div class="dos-row"><span class="dos-key">Точка безубыточности</span><span class="dos-val bad">~19 200 зл</span></div>
+        </div>
+      </div>
+
+      <div class="dos-card">
+        <div class="dos-header">
+          <div class="dos-icon" style="background:var(--rose-pale);">👥</div>
+          <div class="dos-hname" style="color:var(--rose);">Клиенты</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-row"><span class="dos-key">Клиентов в месяц</span><span class="dos-val">260–270</span></div>
+          <div class="dos-row"><span class="dos-key">Средний чек</span><span class="dos-val">135 зл</span></div>
+          <div class="dos-row"><span class="dos-key">Клиентов в день</span><span class="dos-val">~13</span></div>
+          <div class="dos-row"><span class="dos-key">Возвратность базы</span><span class="dos-val ok">85–90%</span></div>
+          <div class="dos-row"><span class="dos-key">Активация базы (мероприятия)</span><span class="dos-val bad">~30%</span></div>
+          <div class="dos-row"><span class="dos-key">Запись «на следующий раз»</span><span class="dos-val bad">~10%</span></div>
+          <div class="dos-row"><span class="dos-key">Привлечение новых</span><span class="dos-val bad">Слабое</span></div>
+          <div class="dos-row"><span class="dos-key">Напоминания о визите</span><span class="dos-val warn">Есть, нестабильно</span></div>
+          <div class="dos-row"><span class="dos-key">Реферальная программа</span><span class="dos-val bad">Нет</span></div>
+          <div class="dos-row"><span class="dos-key">Абонементы/предоплата</span><span class="dos-val bad">Нет</span></div>
+        </div>
+      </div>
+
+      <div class="dos-card">
+        <div class="dos-header">
+          <div class="dos-icon" style="background:var(--gold-pale);">✨</div>
+          <div class="dos-hname" style="color:var(--gold);">Услуги</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-row"><span class="dos-key">Маникюр (доля выручки)</span><span class="dos-val warn">56%</span></div>
+          <div class="dos-row"><span class="dos-key">Длительность маникюра</span><span class="dos-val">2 часа</span></div>
+          <div class="dos-row"><span class="dos-key">Макияж и брови</span><span class="dos-val">~44% выручки</span></div>
+          <div class="dos-row"><span class="dos-key">Допродажи к визиту</span><span class="dos-val bad">~10–15% визитов</span></div>
+          <div class="dos-row"><span class="dos-key">Продажа уходовой косметики</span><span class="dos-val bad">Нет</span></div>
+          <div class="dos-row"><span class="dos-key">Высокомаржинальные услуги</span><span class="dos-val bad">Не введены</span></div>
+          <div class="dos-row"><span class="dos-key">Пакеты/комплексы услуг</span><span class="dos-val bad">Нет</span></div>
+          <div class="dos-row"><span class="dos-key">Сезонные предложения</span><span class="dos-val bad">Нет</span></div>
+        </div>
+      </div>
+
+      <div class="dos-card">
+        <div class="dos-header">
+          <div class="dos-icon" style="background:var(--plum-pale);">👩‍💼</div>
+          <div class="dos-hname" style="color:var(--plum);">Персонал</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-row"><span class="dos-key">Всего мастеров (мест)</span><span class="dos-val">3 места</span></div>
+          <div class="dos-row"><span class="dos-key">Реально работают</span><span class="dos-val bad">2 маникюра</span></div>
+          <div class="dos-row"><span class="dos-key">Мастера брови/макияж</span><span class="dos-val">2</span></div>
+          <div class="dos-row"><span class="dos-key">Текучка маникюристов</span><span class="dos-val bad">Высокая</span></div>
+          <div class="dos-row"><span class="dos-key">ФОТ мастеров</span><span class="dos-val">40% от чека</span></div>
+          <div class="dos-row"><span class="dos-key">График</span><span class="dos-val warn">Зависит от записи</span></div>
+          <div class="dos-row"><span class="dos-key">Запись через мастеров</span><span class="dos-val bad">Бывает</span></div>
+          <div class="dos-row"><span class="dos-key">Профиль найма</span><span class="dos-val bad">Не формализован</span></div>
+          <div class="dos-row"><span class="dos-key">Система мотивации</span><span class="dos-val warn">Только % от чека</span></div>
+        </div>
+      </div>
+
+      <div class="dos-card">
+        <div class="dos-header">
+          <div class="dos-icon" style="background:var(--teal-pale);">📣</div>
+          <div class="dos-hname" style="color:var(--teal);">Маркетинг</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-row"><span class="dos-key">Соцсети салона</span><span class="dos-val warn">2 500 подписчиков</span></div>
+          <div class="dos-row"><span class="dos-key">Личный бренд владелицы</span><span class="dos-val ok">80 000 подписчиков</span></div>
+          <div class="dos-row"><span class="dos-key">Конверсия соцсетей в записи</span><span class="dos-val bad">Слабая</span></div>
+          <div class="dos-row"><span class="dos-key">Платная реклама</span><span class="dos-val bad">Нет / минимум</span></div>
+          <div class="dos-row"><span class="dos-key">Google Maps / отзывы</span><span class="dos-val warn">Не управляется</span></div>
+          <div class="dos-row"><span class="dos-key">Реферальная программа</span><span class="dos-val bad">Нет</span></div>
+          <div class="dos-row"><span class="dos-key">Онлайн-запись</span><span class="dos-val warn">Есть, «лоскутная»</span></div>
+          <div class="dos-row"><span class="dos-key">CRM / единая база</span><span class="dos-val bad">Нет</span></div>
+          <div class="dos-row"><span class="dos-key">Email / push-коммуникации</span><span class="dos-val bad">Нет</span></div>
+        </div>
+      </div>
+
+      <div class="dos-card">
+        <div class="dos-header">
+          <div class="dos-icon" style="background:var(--rose-pale);">📊</div>
+          <div class="dos-hname" style="color:var(--rose);">Операции и показатели</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-row"><span class="dos-key">Рабочих дней в месяц</span><span class="dos-val">21</span></div>
+          <div class="dos-row"><span class="dos-key">Рабочих часов в день</span><span class="dos-val">9–10 ч</span></div>
+          <div class="dos-row"><span class="dos-key">Загрузка маникюра</span><span class="dos-val warn">~60%</span></div>
+          <div class="dos-row"><span class="dos-key">Незаполненное время (маникюр)</span><span class="dos-val bad">~150 ч/мес</span></div>
+          <div class="dos-row"><span class="dos-key">Теор. потенциал выручки</span><span class="dos-val ok">~55 000 зл</span></div>
+          <div class="dos-row"><span class="dos-key">Неявки / отмены</span><span class="dos-val bad">~15%</span></div>
+          <div class="dos-row"><span class="dos-key">KPI администратора</span><span class="dos-val bad">Не ведутся</span></div>
+          <div class="dos-row"><span class="dos-key">Контроль расписания</span><span class="dos-val bad">Слабый</span></div>
+          <div class="dos-row"><span class="dos-key">Управленческая отчётность</span><span class="dos-val bad">Нет</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="sec-rule">
+
+  <!-- PROBLEMS -->
+  <div id="problems" class="section-anchor">
+    <div class="sec-eyebrow">Раздел 2</div>
+    <div class="sec-title">Критические проблемы</div>
+    <div class="sec-sub">4 структурных блокера, которые удерживают прибыль от роста</div>
+
+    <div class="problems">
+      <div class="prob crit">
+        <div class="prob-title">90% клиентов уходят без следующей записи</div>
+        <div class="prob-body">Критичнейшая операционная дыра. При возвратности 87% и 265 клиентах — каждый месяц ~34 клиента в зоне риска «не вернуться». Без предзаписи управлять загрузкой невозможно.</div>
+        <div class="prob-loss">Потери: 5 000–8 000 зл/мес</div>
+      </div>
+      <div class="prob crit">
+        <div class="prob-title">1 пустое место маникюриста из 3</div>
+        <div class="prob-body">Третье кресло простаивает. При среднем маникюристе на 8–10 клиентов в день это 168–210 визитов в месяц недополученных. Текучка не решена системно — нет профиля, нет процесса найма.</div>
+        <div class="prob-loss">Потери: 7 000–9 000 зл/мес</div>
+      </div>
+      <div class="prob warn">
+        <div class="prob-title">80 тыс. подписчиков не дают новых клиентов</div>
+        <div class="prob-body">Огромный актив без конверсионной механики. Нет ссылки на запись в профиле, нет «окон сегодня», нет регулярного призыва к действию. Контент есть — воронки нет.</div>
+        <div class="prob-loss">Упущено: 3 000–5 000 зл/мес</div>
+      </div>
+      <div class="prob warn">
+        <div class="prob-title">Активация базы только 30%</div>
+        <div class="prob-body">70% базы не реагируют на текущие мероприятия. Причина: нет сегментации, нет персонализации, нет правильного оффера. Массовые рассылки без таргетинга теряют эффективность.</div>
+        <div class="prob-loss">Упущено: 2 000–4 000 зл/мес</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sec-rule">
+
+  <!-- ROADMAP -->
+  <div id="roadmap" class="section-anchor">
+    <div class="sec-eyebrow">Раздел 3</div>
+    <div class="sec-title">Дорожная карта — 3 месяца</div>
+    <div class="sec-sub">Пошаговый план от 34 000 до 50 000 зл выручки и 15 000 зл прибыли</div>
+
+    <!-- MONTH 1 -->
+    <div class="month-block m1">
+      <div class="month-header">
+        <div class="month-pill">Месяц 1</div>
+        <div class="month-focus">Фундамент: запись, администратор, третье кресло</div>
+        <div class="month-target">Цель: 37–39 тыс зл</div>
+      </div>
+      <div class="sprint-grid">
+        <div class="sprint m1">
+          <div class="sprint-head">Запись и расписание</div>
+          <div class="sprint-body">
+            <div class="task"><div class="task-dot"></div><div><strong>Внедрить Fresha или Booksy</strong><span>Настроить онлайн-запись: рабочие часы, мастера, услуги с длительностью. Ссылку — в шапку Instagram и в автоответ на сообщения.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Запрет записи через мастеров</strong><span>Все записи — только через единый канал. Объяснение мастерам: «так надёжнее для клиента, так работает салон».</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Скрипт предзаписи на кассе</strong><span>Администратор обязан предложить следующую дату каждому уходящему клиенту. Контроль: журнал предзаписи.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Напоминания — автоматизировать</strong><span>Fresha / Booksy отправляют SMS/push за 24 ч автоматически. Убрать зависимость от памяти администратора.</span></div></div>
+          </div>
+        </div>
+        <div class="sprint m1">
+          <div class="sprint-head">Персонал</div>
+          <div class="sprint-body">
+            <div class="task"><div class="task-dot"></div><div><strong>Запустить поиск 3-го маникюриста</strong><span>Разместить вакансию на OLX, Pracuj.pl, группы nail-мастеров в Facebook. Использовать профиль владелицы для анонса.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Составить профиль кандидата</strong><span>Обязательные навыки, нежелательные черты, тестовое задание. Стандарт качества работы.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>KPI и бонус администратора</strong><span>Ввести бонус за средний чек выше 135 зл и % предзаписи выше 60%. Небольшой, но создаёт личный интерес.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Ежедневный отчёт</strong><span>Администратор вносит в Google Таблицу: выручка дня, количество визитов, предзаписи. 5 минут в день.</span></div></div>
+          </div>
+        </div>
+        <div class="sprint m1">
+          <div class="sprint-head">Маркетинг — быстрые шаги</div>
+          <div class="sprint-body">
+            <div class="task"><div class="task-dot"></div><div><strong>Ссылка на запись в профиль</strong><span>Bio Instagram владелицы: ссылка на Fresha/Booksy. Одно действие = +15–25% онлайн-записей.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Stories «окна сегодня» 3×/нед</strong><span>Владелица публикует свободные слоты с кнопкой «Записаться». Формат: фото + «Осталось 2 окна на сегодня».</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Google Maps — запросить отзывы</strong><span>Попросить 10–15 лояльных клиентов оставить отзыв. Это ранжирование в поиске + доверие новых клиентов.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="impact-bar m1">
+        <div class="impact-item"><div class="impact-label">Рост выручки</div><div class="impact-val">+3 000–5 000 зл</div></div>
+        <div class="impact-item"><div class="impact-label">Предзапись (цель)</div><div class="impact-val">40% → 60%</div></div>
+        <div class="impact-item"><div class="impact-label">Найти 3-го мастера</div><div class="impact-val">Кандидат к концу месяца</div></div>
+      </div>
+    </div>
+
+    <!-- MONTH 2 -->
+    <div class="month-block m2">
+      <div class="month-header">
+        <div class="month-pill">Месяц 2</div>
+        <div class="month-focus">Монетизация: чек, база, третий мастер</div>
+        <div class="month-target">Цель: 42–45 тыс зл</div>
+      </div>
+      <div class="sprint-grid">
+        <div class="sprint m2">
+          <div class="sprint-head">Средний чек</div>
+          <div class="sprint-body">
+            <div class="task"><div class="task-dot"></div><div><strong>Запустить допродажи системно</strong><span>Администратор предлагает одну допуслугу каждому клиенту в середине визита. Скрипт уже готов. Замер конверсии еженедельно.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Меню услуг — апгрейд</strong><span>Добавить ламинирование бровей, парафин, SPA-маникюр как отдельные позиции с ценой. Разместить визуально у зеркал.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Продажа косметики</strong><span>3–5 позиций ухода за кутикулой и ногтями на стойке. Мастер рекомендует то, что использовал в процедуре.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Выход 3-го мастера</strong><span>Если кандидат найден в Месяце 1 — выход на работу. +8–10 клиентов в день, +5 000–7 000 зл выручки.</span></div></div>
+          </div>
+        </div>
+        <div class="sprint m2">
+          <div class="sprint-head">Активация базы</div>
+          <div class="sprint-body">
+            <div class="task"><div class="task-dot"></div><div><strong>Сегментировать базу</strong><span>Разделить: новые (до 2 визитов), постоянные (3+), спящие (45+ дней). Разные офферы для каждого сегмента.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Реферальная программа — старт</strong><span>«Приведи подругу — 25 зл скидка тебе». Администратор предлагает при каждом расчёте постоянных клиентов.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Реактивация спящих</strong><span>Администратор делает 3 звонка/сообщения в день клиентам 45–75 дней без визита. Скрипт готов. Цель: 15 возвратов/мес.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Абонементы — запуск</strong><span>Пакет «4 маникюра по цене 3,5». Предоплата = гарантированный cash flow. Старт продаж через Instagram и на кассе.</span></div></div>
+          </div>
+        </div>
+        <div class="sprint m2">
+          <div class="sprint-head">Маркетинг — привлечение</div>
+          <div class="sprint-body">
+            <div class="task"><div class="task-dot"></div><div><strong>Коллаборация с локальными бизнесами</strong><span>Фитнес-клубы, кофейни, йога-студии рядом. Взаимный обмен: их клиентам — скидка на первый визит, их аудитории — упоминание.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Контент-воронка в Instagram</strong><span>Владелица: 2 Reels в неделю с результатами работ + призыв записаться. Ссылка в каждом посте. Цель: 10–15 новых клиентов/мес.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Первый визит со скидкой</strong><span>Оффер для новых клиентов: «Первый маникюр −20 зл при онлайн-записи». Анонс в Stories владелицы.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="impact-bar m2">
+        <div class="impact-item"><div class="impact-label">Рост выручки</div><div class="impact-val">+5 000–8 000 зл</div></div>
+        <div class="impact-item"><div class="impact-label">Средний чек</div><div class="impact-val">135 → 148–152 зл</div></div>
+        <div class="impact-item"><div class="impact-label">Новых клиентов</div><div class="impact-val">+20–30 / мес</div></div>
+      </div>
+    </div>
+
+    <!-- MONTH 3 -->
+    <div class="month-block m3">
+      <div class="month-header">
+        <div class="month-pill">Месяц 3</div>
+        <div class="month-focus">Масштаб: полная загрузка, защита сезона, рост чека</div>
+        <div class="month-target">Цель: 48–52 тыс зл</div>
+      </div>
+      <div class="sprint-grid">
+        <div class="sprint m3">
+          <div class="sprint-head">Загрузка и расписание</div>
+          <div class="sprint-body">
+            <div class="task"><div class="task-dot"></div><div><strong>Загрузить третье кресло</strong><span>3 маникюриста работают полный день. При загрузке 75% — это +5 000–7 000 зл к выручке относительно 2-х мастеров.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Предзапись — цель 70%+</strong><span>Большинство клиентов записаны на следующий визит до ухода. Расписание заполнено на 10–14 дней вперёд.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Лист ожидания</strong><span>Популярные мастера — список ожидания. Это создаёт ощущение дефицита и помогает заполнять внезапные отмены.</span></div></div>
+          </div>
+        </div>
+        <div class="sprint m3">
+          <div class="sprint-head">Чек и услуги</div>
+          <div class="sprint-body">
+            <div class="task"><div class="task-dot"></div><div><strong>Средний чек — цель 160–165 зл</strong><span>Комбо: допродажи стабильно 30%+ визитов + продажа косметики + новые услуги. Замер еженедельно.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Новая высокомаржинальная услуга</strong><span>Лэшмейкинг или аппаратный маникюр на мастера-аренду. Не требует инвестиций — мастер платит за место.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Праздничный пакет (ноябрь)</strong><span>Комплекс «маникюр + брови + макияж» к праздникам. Предоплата — бронь места. Продажи старт в конце месяца 3.</span></div></div>
+          </div>
+        </div>
+        <div class="sprint m3">
+          <div class="sprint-head">Защита и системность</div>
+          <div class="sprint-body">
+            <div class="task"><div class="task-dot"></div><div><strong>Антикризисный пакет на низкий сезон</strong><span>Абонементы и предоплатные сертификаты продаются в хорошие месяцы — обеспечивают поток в «плохие».</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Таргет Facebook/Meta — тест</strong><span>Первая рекламная кампания: аудитория женщины 22–45, Варшава/локация, радиус 5 км. Бюджет 300–500 зл/мес.</span></div></div>
+            <div class="task"><div class="task-dot"></div><div><strong>Управленческий дашборд</strong><span>Еженедельная сводка: выручка, средний чек, загрузка, новые клиенты. Принятие решений на основе цифр.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="impact-bar m3">
+        <div class="impact-item"><div class="impact-label">Выручка к концу месяца</div><div class="impact-val">48 000–52 000 зл</div></div>
+        <div class="impact-item"><div class="impact-label">Прибыль</div><div class="impact-val">14 000–16 000 зл</div></div>
+        <div class="impact-item"><div class="impact-label">Маржа</div><div class="impact-val">29–31%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sec-rule">
+
+  <!-- CANDIDATE PROFILE -->
+  <div id="candidate" class="section-anchor">
+    <div class="sec-eyebrow">Раздел 4</div>
+    <div class="sec-title">Профиль кандидата — маникюрный мастер</div>
+    <div class="sec-sub">Что искать, что проверять, от чего отказываться — чтобы закрыть третье кресло и снизить текучку</div>
+
+    <div class="profile-grid">
+      <div class="prof-card">
+        <div class="prof-title">Обязательные критерии (must have)</div>
+        <ul class="prof-list">
+          <li class="prof-item"><div class="prof-check check-must">✓</div><div>Опыт от 1,5–2 лет в коммерческом салоне (не только курсы)</div></li>
+          <li class="prof-item"><div class="prof-check check-must">✓</div><div>Портфолио с реальными работами (не рефото чужих)</div></li>
+          <li class="prof-item"><div class="prof-check check-must">✓</div><div>Скорость: маникюр + покрытие за 1,5–2 часа без потери качества</div></li>
+          <li class="prof-item"><div class="prof-check check-must">✓</div><div>Коммуникабельность: умеет общаться с клиентом во время работы</div></li>
+          <li class="prof-item"><div class="prof-check check-must">✓</div><div>Готовность работать по расписанию салона (не «когда есть клиенты»)</div></li>
+          <li class="prof-item"><div class="prof-check check-must">✓</div><div>Понимание гигиены и стерилизации инструментов</div></li>
+          <li class="prof-item"><div class="prof-check check-must">✓</div><div>Стабильность: без планов «открыть своё» в ближайший год</div></li>
+        </ul>
+      </div>
+      <div class="prof-card">
+        <div class="prof-title">Желательные качества (nice to have)</div>
+        <ul class="prof-list">
+          <li class="prof-item"><div class="prof-check check-plus">+</div><div>Умеет делать nail art и дизайн — допродажа без усилий</div></li>
+          <li class="prof-item"><div class="prof-check check-plus">+</div><div>Есть собственная небольшая база клиентов (5–15 чел.) — быстрее выйдет на загрузку</div></li>
+          <li class="prof-item"><div class="prof-check check-plus">+</div><div>Ведёт соцсети с работами — дополнительный органический трафик</div></li>
+          <li class="prof-item"><div class="prof-check check-plus">+</div><div>Проходила курсы по аппаратному маникюру</div></li>
+          <li class="prof-item"><div class="prof-check check-plus">+</div><div>Понимает продажи: не стесняется предложить дизайн или укрепление</div></li>
+        </ul>
+      </div>
+      <div class="prof-card">
+        <div class="prof-title">Красные флаги — сразу отказать</div>
+        <ul class="prof-list">
+          <li class="prof-item"><div class="prof-check check-no">✗</div><div>«Хочу работать со своими клиентами по своему расписанию»</div></li>
+          <li class="prof-item"><div class="prof-check check-no">✗</div><div>Портфолио только из курсов или очень старое (2+ лет)</div></li>
+          <li class="prof-item"><div class="prof-check check-no">✗</div><div>Плохо отзывается о прошлых работодателях — будет так же о вас</div></li>
+          <li class="prof-item"><div class="prof-check check-no">✗</div><div>«Я буду записывать клиентов сама» или «дайте мне мой номер для клиентов»</div></li>
+          <li class="prof-item"><div class="prof-check check-no">✗</div><div>Не может объяснить, почему ушла с предыдущего места (уклончивый ответ)</div></li>
+          <li class="prof-item"><div class="prof-check check-no">✗</div><div>Не готова к тестовому заданию или нервничает при демонстрации работы</div></li>
+        </ul>
+      </div>
+      <div class="prof-card">
+        <div class="prof-title">Процесс найма — 3 шага</div>
+        <ul class="prof-list">
+          <li class="prof-item"><div class="prof-check check-must">1</div><div><strong>Скрининг по фото работ</strong> — отсеять до личной встречи. Смотреть: аккуратность линий, качество покрытия, разнообразие.</div></li>
+          <li class="prof-item"><div class="prof-check check-must">2</div><div><strong>Короткое интервью (15 мин)</strong> — 3 вопроса: опыт, почему ушла с прошлого места, как работает с капризным клиентом. Оценить общение.</div></li>
+          <li class="prof-item"><div class="prof-check check-must">3</div><div><strong>Тестовый день</strong> — 2–3 реальных клиента, владелица или старший мастер наблюдает. Платить за день тестирования. Решение принять в течение 24 ч.</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:1rem;"><span class="note-icon">💡</span><div><strong>Где искать:</strong> OLX.pl раздел «Uroda i zdrowie», группы «Nail masters Warsaw» в Facebook, Instagram хэштег #nailmasterwarsawa — написать в директ активным мастерам с хорошим портфолио. Пост в Stories владелицы (80к) даст 3–8 откликов за 24 часа.</div></div>
+  </div>
+
+  <hr class="sec-rule">
+
+  <!-- ACQUISITION -->
+  <div id="acquisition" class="section-anchor">
+    <div class="sec-eyebrow">Раздел 5</div>
+    <div class="sec-title">Инструменты привлечения новых клиентов</div>
+    <div class="sec-sub">Три уровня: то что работает немедленно, быстрый рост, и масштаб. Приоритет — сначала первый уровень.</div>
+
+    <div class="acq-grid">
+      <div class="acq-card">
+        <div class="acq-head now">Уровень 1 — Сейчас (0 бюджет)</div>
+        <div class="acq-body">
+          <ul>
+            <li><strong>Stories «окна сегодня»</strong>3–4 раза в неделю в аккаунте владелицы. «2 окна на сегодня 15:00 и 17:30 → ссылка в bio». Конверсия: 0.5–1% от 80К = 4–8 записей/нед.</li>
+            <li><strong>Ссылка на запись в bio</strong>Одно действие = постоянный поток. Fresha/Booksy дают кнопку «Book now» прямо в профиле.</li>
+            <li><strong>Google Maps — отзывы</strong>Попросить 15 клиентов оставить отзыв. Это даёт +30–50% органического трафика из поиска «маникюр [район]».</li>
+            <li><strong>Reels с работами</strong>2 коротких видео в неделю: до/после, процесс, дизайны. Алгоритм продвигает Reels новой аудитории бесплатно.</li>
+          </ul>
+        </div>
+        <div class="acq-cost now">Стоимость привлечения: 0 зл · Эффект: через 1–2 недели</div>
+      </div>
+      <div class="acq-card">
+        <div class="acq-head fast">Уровень 2 — Быстрый рост (малый бюджет)</div>
+        <div class="acq-body">
+          <ul>
+            <li><strong>Реферальная программа</strong>«Приведи подругу — 25 зл тебе». При базе 265 клиентов и конверсии 10% = 26 новых клиентов в месяц. Стоимость: 25 зл/клиент против 80–150 зл через рекламу.</li>
+            <li><strong>Оффер первого визита</strong>«Первый маникюр −20 зл при записи онлайн». Анонс в Stories каждые 2 недели. Ограничение: 10 мест в месяц — создаёт срочность.</li>
+            <li><strong>Коллаборации локально</strong>Фитнес/йога/кофейни в радиусе 1 км: взаимный обмен аудиторией. Флаер «клиентам партнёра» = тёплые лиды без бюджета.</li>
+            <li><strong>Авито / OLX Beauty</strong>Разместить объявление услуг. Многие ищут мастера именно там — особенно новые жительницы района.</li>
+          </ul>
+        </div>
+        <div class="acq-cost fast">Стоимость: 25–40 зл/клиент · Эффект: 2–4 недели</div>
+      </div>
+      <div class="acq-card">
+        <div class="acq-head scale">Уровень 3 — Масштаб (инвестиции)</div>
+        <div class="acq-body">
+          <ul>
+            <li><strong>Таргет Meta (Facebook/Instagram)</strong>Аудитория: женщины 22–42, радиус 5 км. Бюджет 400–600 зл/мес. Формат: карусель работ + кнопка «Записаться». При CAC 50–80 зл = 6–10 новых клиентов/мес.</li>
+            <li><strong>Влогинг владелицы</strong>«День в жизни владелицы салона» — формат работает на польском рынке. Прозрачность бизнеса = доверие = клиенты. Контент из уже снятого материала.</li>
+            <li><strong>Локальный блогер/инфлюенсер</strong>Бьюти-блогер в Варшаве с 10–50К подписчиков. Бартер: бесплатный визит = честный обзор. 1 пост = 50–200 новых подписчиков и 5–15 записей.</li>
+            <li><strong>Email/WhatsApp рассылки</strong>Собирать email/телефон при записи. Раз в месяц — предложение только для базы. Стоимость: практически 0, конверсия 5–15%.</li>
+          </ul>
+        </div>
+        <div class="acq-cost scale">Стоимость: 400–800 зл/мес · Эффект: месяц 2–3</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sec-rule">
+
+  <!-- SCENARIO -->
+  <div id="scenario" class="section-anchor">
+    <div class="sec-eyebrow">Раздел 6</div>
+    <div class="sec-title">Целевая финансовая модель</div>
+    <div class="sec-sub">Как складывается 50 000 зл выручки и 15 000 зл прибыли — по источникам роста</div>
+
+    <div class="scenario">
+      <div class="sc-title">Финансовая модель — Месяц 3</div>
+      <div class="sc-rows">
+        <div class="sc-row">
+          <div class="sc-row-label">Выручка</div>
+          <div class="sc-row-val">50 000 зл</div>
+          <div class="sc-row-delta">+16 000 к базе</div>
+        </div>
+        <div class="sc-row">
+          <div class="sc-row-label">ФОТ мастеров (40%)</div>
+          <div class="sc-row-val">20 000 зл</div>
+          <div class="sc-row-delta">+6 400 (линейно)</div>
+        </div>
+        <div class="sc-row">
+          <div class="sc-row-label">Пост. расходы</div>
+          <div class="sc-row-val">~12 000 зл</div>
+          <div class="sc-row-delta">+500 (почти фикс)</div>
+        </div>
+        <div class="sc-row">
+          <div class="sc-row-label">Прибыль</div>
+          <div class="sc-row-val">~15 000 зл</div>
+          <div class="sc-row-delta">Маржа 30%</div>
+        </div>
+      </div>
+      <div class="sc-note">Ключевой эффект: постоянные расходы растут слабо (с 11.5 до ~12 тыс), а выручка растёт на 47%. Операционный рычаг работает на владельца — каждый +1 000 зл выручки сверх текущей даёт ~360–400 зл прибыли после ФОТ.</div>
+    </div>
+
+    <div class="dossier-grid" style="margin-top:1.25rem;">
+      <div class="dos-card">
+        <div class="dos-header">
+          <div class="dos-icon" style="background:var(--teal-pale);">📈</div>
+          <div class="dos-hname" style="color:var(--teal);">Из чего складываются +16 000 зл</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-row"><span class="dos-key">3-й маникюрист (75% загрузка)</span><span class="dos-val ok">+6 000–7 000 зл</span></div>
+          <div class="dos-row"><span class="dos-key">Рост среднего чека 135→162 зл</span><span class="dos-val ok">+4 000–5 000 зл</span></div>
+          <div class="dos-row"><span class="dos-key">Заполнение простоев (+15%)</span><span class="dos-val ok">+2 500–3 500 зл</span></div>
+          <div class="dos-row"><span class="dos-key">Новые клиенты (+25–35/мес)</span><span class="dos-val ok">+2 000–3 000 зл</span></div>
+          <div class="dos-row"><span class="dos-key">Продажа косметики</span><span class="dos-val warn">+500–1 000 зл</span></div>
+        </div>
+      </div>
+      <div class="dos-card">
+        <div class="dos-header">
+          <div class="dos-icon" style="background:var(--rose-pale);">⚠️</div>
+          <div class="dos-hname" style="color:var(--rose);">Риски плана</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-row"><span class="dos-key">3-й мастер не найден за месяц</span><span class="dos-val bad">−5 000–7 000 зл потенциала</span></div>
+          <div class="dos-row"><span class="dos-key">Администратор не меняет поведение</span><span class="dos-val bad">Чек остаётся 135 зл</span></div>
+          <div class="dos-row"><span class="dos-key">Владелица не ведёт воронку в соцсетях</span><span class="dos-val warn">−2 000–3 000 зл новых клиентов</span></div>
+          <div class="dos-row"><span class="dos-key">Низкий сезон раньше плана</span><span class="dos-val warn">Месяц 3 может быть слабее</span></div>
+          <div class="dos-row"><span class="dos-key">Уход текущего мастера</span><span class="dos-val bad">Критично — падение на 30%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const links = document.querySelectorAll('.nav-link');
+const sections = ['dossier','problems','roadmap','candidate','acquisition','scenario'];
+window.addEventListener('scroll', () => {
+  let current = sections[0];
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < 120) current = id;
+  });
+  links.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
